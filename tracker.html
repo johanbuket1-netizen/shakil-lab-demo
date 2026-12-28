@@ -48,7 +48,15 @@
       padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+
+    /* Navigation Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #041022; border-color: var(--accent); }
 
     #login-screen {
       display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;
@@ -60,11 +68,11 @@
     .login-box h2 { margin: 0 0 6px; color: var(--accent); font-size: 22px; }
     .login-box p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input, select {
+    input, select, textarea {
       width: 100%; background: var(--card); border: 1px solid rgba(255,255,255,0.14);
       color: #fff; padding: 11px 12px; border-radius: 8px; font-size: 13px; outline: none; margin-bottom: 14px;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .msg { font-size: 12px; margin-top: 12px; padding: 10px; border-radius: 8px; display: none; }
     .msg-err { background: rgba(255,77,109,0.15); border: 1px solid var(--danger); color: #ffb3c1; }
     .msg-ok { background: rgba(0,255,157,0.12); border: 1px solid var(--ok); color: var(--ok); }
@@ -86,6 +94,14 @@
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; }
     .form-grid > div input, .form-grid > div select { margin-bottom: 0; }
 
+    /* Checklist Grid */
+    .chk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .chk-item {
+      display: flex; align-items: center; gap: 10px; background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; cursor: pointer; font-size: 13px;
+    }
+    .chk-item input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -103,15 +119,11 @@
     <div class="login-box">
       <h2>MaintTracker Pro</h2>
       <p>Enter your <strong>License Key</strong> issued by Shakil Digital &amp; Tech Solutions to unlock your dashboard.</p>
-
       <label>License Key *</label>
       <input type="text" id="license-input" placeholder="e.g. SDTS-KSA-2026-001" />
-
       <button class="btn" style="width:100%;" id="verify-btn" onclick="verifyLicense()">🔓 Activate / Verify Access</button>
       <button class="btn-outline" style="width:100%; margin-top:10px; display:none;" id="install-btn" onclick="installPWA()">📲 Install App on Device</button>
-
       <div id="login-msg" class="msg"></div>
-
       <p style="margin-top:16px; font-size:11px; text-align:center;">
         Need a 7-Day Free Trial or Renewal?
         <a href="https://wa.me/923466205933" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">WhatsApp Support</a>
@@ -132,82 +144,132 @@
     </div>
 
     <div class="container">
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-title">Total Equipment</div>
-          <div class="stat-val" id="st-total">0</div>
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-log-btn" onclick="switchTab('log')">📋 Equipment Log</button>
+        <button class="tab-btn" id="tab-chk-btn" onclick="switchTab('chk')">✅ Preventive Checklist</button>
+      </div>
+
+      <!-- TAB 1: EQUIPMENT LOG -->
+      <div id="tab-log">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-title">Total Equipment</div>
+            <div class="stat-val" id="st-total">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Good / Running</div>
+            <div class="stat-val ok" id="st-ok">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Service Due Soon</div>
+            <div class="stat-val warn" id="st-warn">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Critical / Overdue</div>
+            <div class="stat-val danger" id="st-danger">0</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-title">Good / Running</div>
-          <div class="stat-val ok" id="st-ok">0</div>
+
+        <div class="card">
+          <h3>+ Add Kitchen / AC / Chiller Equipment</h3>
+          <div class="form-grid">
+            <div>
+              <label>Equipment Name *</label>
+              <input type="text" id="eq-name" placeholder="e.g. Walk-in Chiller #1" />
+            </div>
+            <div>
+              <label>Category</label>
+              <select id="eq-cat">
+                <option value="HVAC / AC">HVAC / AC</option>
+                <option value="Chiller / Freezer">Chiller / Freezer</option>
+                <option value="Coffee Machine">Coffee Machine</option>
+                <option value="Kitchen Equipment">Kitchen Equipment</option>
+                <option value="RO Water Filter">RO Water Filter</option>
+              </select>
+            </div>
+            <div>
+              <label>Next Service Date *</label>
+              <input type="date" id="eq-date" />
+            </div>
+            <div>
+              <label>Status</label>
+              <select id="eq-status">
+                <option value="Good">Good</option>
+                <option value="Due Soon">Due Soon</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+            <div>
+              <label>Technician / Notes</label>
+              <input type="text" id="eq-tech" placeholder="e.g. Filter clean" />
+            </div>
+            <div>
+              <button class="btn" style="width:100%;" onclick="addRecord()">Save Record</button>
+            </div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-title">Service Due Soon</div>
-          <div class="stat-val warn" id="st-warn">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Critical / Overdue</div>
-          <div class="stat-val danger" id="st-danger">0</div>
+
+        <div class="card">
+          <h3>Equipment Preventive Maintenance Log</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Equipment</th>
+                  <th>Category</th>
+                  <th>Next Service</th>
+                  <th>Status</th>
+                  <th>Technician / Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="eq-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>+ Add Kitchen / AC / Chiller Equipment</h3>
-        <div class="form-grid">
-          <div>
-            <label>Equipment Name *</label>
-            <input type="text" id="eq-name" placeholder="e.g. Walk-in Chiller #1" />
+      <!-- TAB 2: PREVENTIVE CHECKLIST -->
+      <div id="tab-chk" style="display:none;">
+        <div class="card">
+          <h3>✅ Preventive Maintenance Inspection Checklist</h3>
+          <div class="form-grid" style="margin-bottom:16px;">
+            <div>
+              <label>Inspection Frequency</label>
+              <select id="chk-freq">
+                <option value="Daily">Daily Check</option>
+                <option value="Weekly">Weekly Service</option>
+                <option value="Monthly">Monthly Preventive</option>
+              </select>
+            </div>
+            <div>
+              <label>Technician Name *</label>
+              <input type="text" id="chk-tech" placeholder="e.g. Muhammad Shakil" />
+            </div>
           </div>
-          <div>
-            <label>Category</label>
-            <select id="eq-cat">
-              <option value="HVAC / AC">HVAC / AC</option>
-              <option value="Chiller / Freezer">Chiller / Freezer</option>
-              <option value="Coffee Machine">Coffee Machine</option>
-              <option value="Kitchen Equipment">Kitchen Equipment</option>
-              <option value="RO Water Filter">RO Water Filter</option>
-            </select>
+
+          <label style="margin-bottom:10px;">Select Completed Inspection Tasks:</label>
+          <div class="chk-grid">
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="AC Filters Cleaned"> AC Filters Cleaned</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="AC Drain Line Clear"> AC Drain Line Clear</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Chiller Temp Verified"> Chiller Temp Verified (0°C–4°C)</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Freezer Temp Verified"> Freezer Temp Verified (-18°C)</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Condenser Coils Washed"> Condenser Coils Washed</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Door Gaskets Sealed"> Chiller/Freezer Door Gaskets OK</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Coffee Machine Descaled"> Coffee Machine Backwash / Descaled</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="RO Water Filter TDS OK"> RO Water Filter &amp; TDS Checked</label>
+            <label class="chk-item"><input type="checkbox" class="chk-box" value="Electrical Panel Checked"> Electrical Panel &amp; Connections Safe</label>
           </div>
-          <div>
-            <label>Next Service Date *</label>
-            <input type="date" id="eq-date" />
-          </div>
-          <div>
-            <label>Status</label>
-            <select id="eq-status">
-              <option value="Good">Good</option>
-              <option value="Due Soon">Due Soon</option>
-              <option value="Overdue">Overdue</option>
-            </select>
-          </div>
-          <div>
-            <label>Technician / Notes</label>
-            <input type="text" id="eq-tech" placeholder="e.g. Filter clean" />
-          </div>
-          <div>
-            <button class="btn" style="width:100%;" onclick="addRecord()">Save Record</button>
-          </div>
+
+          <label>Extra Remarks / Issues Found</label>
+          <textarea id="chk-notes" rows="2" placeholder="e.g. Replaced thermostat sensor on Chiller #2"></textarea>
+
+          <button class="btn" onclick="submitChecklist()" id="chk-submit-btn">💾 Submit Checklist to Sheet</button>
+          <div id="chk-msg" class="msg"></div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Equipment Preventive Maintenance Log</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Equipment</th>
-                <th>Category</th>
-                <th>Next Service</th>
-                <th>Status</th>
-                <th>Technician / Notes</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="eq-tbody"></tbody>
-          </table>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -228,6 +290,13 @@
       localStorage.setItem(DATA_STORAGE, JSON.stringify(records));
     }
 
+    function switchTab(tab) {
+      document.getElementById("tab-log").style.display = tab === "log" ? "block" : "none";
+      document.getElementById("tab-chk").style.display = tab === "chk" ? "block" : "none";
+      document.getElementById("tab-log-btn").classList.toggle("active", tab === "log");
+      document.getElementById("tab-chk-btn").classList.toggle("active", tab === "chk");
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -244,8 +313,8 @@
       document.getElementById("install-btn-top").style.display = "none";
     }
 
-    function showMsg(text, isErr = true) {
-      const box = document.getElementById("login-msg");
+    function showMsg(id, text, isErr = true) {
+      const box = document.getElementById(id);
       box.style.display = "block";
       box.className = "msg " + (isErr ? "msg-err" : "msg-ok");
       box.innerText = text;
@@ -253,7 +322,7 @@
 
     async function verifyLicense(savedKey = null) {
       const key = (savedKey || document.getElementById("license-input").value).trim();
-      if (!key) { showMsg("Please enter your License Key."); return; }
+      if (!key) { showMsg("login-msg", "Please enter your License Key."); return; }
 
       const btn = document.getElementById("verify-btn");
       btn.innerText = "Checking license...";
@@ -267,7 +336,7 @@
           localStorage.removeItem(KEY_STORAGE);
           document.getElementById("app-screen").style.display = "none";
           document.getElementById("login-screen").style.display = "flex";
-          showMsg(data.message || "Access denied.");
+          showMsg("login-msg", data.message || "Access denied.");
         } else {
           localStorage.setItem(KEY_STORAGE, key);
           document.getElementById("login-screen").style.display = "none";
@@ -280,7 +349,7 @@
           render();
         }
       } catch (err) {
-        showMsg("Could not verify license. Check your internet or Web App URL.");
+        showMsg("login-msg", "Could not verify license. Check your internet or Web App URL.");
       } finally {
         btn.innerText = "🔓 Activate / Verify Access";
         btn.disabled = false;
@@ -314,15 +383,48 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "add", key: activeKey, client: clientName, record: newRec })
+        });
+      } catch (e) {}
+    }
+
+    async function submitChecklist() {
+      const tech = document.getElementById("chk-tech").value.trim();
+      const freq = document.getElementById("chk-freq").value;
+      const notes = document.getElementById("chk-notes").value.trim() || "-";
+      const checked = Array.from(document.querySelectorAll(".chk-box:checked")).map(el => el.value);
+
+      if (!tech) { showMsg("chk-msg", "Please enter Technician Name."); return; }
+      if (checked.length === 0) { showMsg("chk-msg", "Please check at least one completed task."); return; }
+
+      const btn = document.getElementById("chk-submit-btn");
+      btn.innerText = "Saving...";
+      btn.disabled = true;
+
+      const activeKey = localStorage.getItem(KEY_STORAGE) || "";
+      const clientName = document.getElementById("client-label").innerText || "";
+      const summary = `${checked.length} tasks done: ${checked.join(", ")}`;
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            action: "add",
+            action: "checklist",
             key: activeKey,
             client: clientName,
-            record: newRec
+            checklist: { frequency: freq, tech: tech, summary: summary, notes: notes }
           })
         });
+        showMsg("chk-msg", "✅ Checklist saved to Google Sheet successfully!", false);
+        document.querySelectorAll(".chk-box").forEach(el => el.checked = false);
+        document.getElementById("chk-notes").value = "";
       } catch (e) {
-        console.log("Sheet sync queued locally.");
+        showMsg("chk-msg", "Could not save checklist. Please try again.");
+      } finally {
+        btn.innerText = "💾 Submit Checklist to Sheet";
+        btn.disabled = false;
       }
     }
 
