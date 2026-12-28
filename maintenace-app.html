@@ -1,0 +1,127 @@
+/**
+ * SHAKIL DIGITAL & TECH SOLUTIONS - SaaS Backend Engine
+ * Includes: Auto-Sheet Setup, 7-Day Trial / Monthly / Yearly License Check,
+ * Maintenance Logging, and Auto-Status / Next Due Calculation.
+ */
+
+function setupDatabase() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // 1. MASTER_LICENSE_CONTROL Tab
+  let licSheet = ss.getSheetByName("MASTER_LICENSE_CONTROL");
+  if (!licSheet) {
+    licSheet = ss.insertSheet("MASTER_LICENSE_CONTROL");
+    licSheet.appendRow([
+      "License_Key", "Client_Name", "Plan_Type", "Branch_Limit", 
+      "Start_Date", "Expiry_Date", "Status", "WhatsApp_Number"
+    ]);
+    // Demo Test Keys (Aap foran test kar sakte hain)
+    licSheet.appendRow(["DEMO-7DAY", "Buraidah Demo Cafe", "TRIAL_7D", 1, "2026-12-28", "2027-01-04", "ACTIVE", "+923466205933"]);
+    licSheet.appendRow(["PRO-STANDARD", "Riyadh Lounge", "STANDARD", 3, "2026-12-28", "2027-12-28", "ACTIVE", "+966500000000"]);
+    licSheet.appendRow(["EXPIRED-TEST", "Old Client", "BASIC", 1, "2026-12-01", "2026-12-10", "EXPIRED", "+966500000000"]);
+    licSheet.getRange("A1:H1").setFontWeight("bold").setBackground("#0f172a").setFontColor("#38bdf8");
+  }
+
+  // 2. MAINTENANCE_LOG Tab
+  let logSheet = ss.getSheetByName("MAINTENANCE_LOG");
+  if (!logSheet) {
+    logSheet = ss.insertSheet("MAINTENANCE_LOG");
+    logSheet.appendRow([
+      "Timestamp", "License_Key", "Client_Name", "Branch", "Category", 
+      "Asset_ID", "Equipment", "Task_Check", "Reading_Notes", 
+      "Status", "Last_Done", "Next_Due", "Tech_Initials"
+    ]);
+    logSheet.getRange("A1:M1").setFontWeight("bold").setBackground("#0f172a").setFontColor("#38bdf8");
+  }
+}
+
+// Handle API Requests (GET for License Verification & Logs, POST for Saving New Log)
+function doGet(e) {
+  const action = e.parameter.action;
+  const key = (e.parameter.key || "").trim().toUpperCase();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  if (action === "verify") {
+    const sheet = ss.getSheetByName("MASTER_LICENSE_CONTROL");
+    const data = sheet.getDataRange().getValues();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]).trim().toUpperCase() === key) {
+        const expDate = new Date(data[i][5]);
+        expDate.setHours(23, 59, 59, 999);
+        const status = String(data[i][6]).toUpperCase();
+
+        if (status !== "ACTIVE" || today > expDate) {
+          return jsonResponse({ valid: false, message: "License Expired or Locked. Contact WhatsApp +923466205933 to renew." });
+        }
+        return jsonResponse({
+          valid: true,
+          client: data[i][1],
+          plan: data[i][2],
+          limit: data[i][3],
+          expiry: Utilities.formatDate(expDate, Session.getScriptTimeZone(), "yyyy-MM-dd")
+        });
+      }
+    }
+    return jsonResponse({ valid: false, message: "Invalid License Key! Please check your key or start a 7-Day Trial." });
+  }
+
+  if (action === "logs") {
+    const sheet = ss.getSheetByName("MAINTENANCE_LOG");
+    const data = sheet.getDataRange().getValues();
+    const rows = [];
+    for (let i = data.length - 1; i >= 1; i--) {
+      if (String(data[i][1]).trim().toUpperCase() === key) {
+        rows.push({
+          date: data[i][10],
+          branch: data[i][3],
+          assetId: data[i][5],
+          equipment: data[i][6],
+          task: data[i][7],
+          reading: data[i][8],
+          status: data[i][9],
+          nextDue: data[i][11],
+          tech: data[i][12]
+        });
+      }
+    }
+    return jsonResponse({ valid: true, logs: rows.slice(0, 30) });
+  }
+
+  return jsonResponse({ valid: false, message: "Unknown action" });
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("MAINTENANCE_LOG");
+    
+    sheet.appendRow([
+      new Date(),
+      body.key,
+      body.client,
+      body.branch,
+      body.category,
+      body.assetId,
+      body.equipment,
+      body.task,
+      body.reading,
+      body.status,
+      body.lastDone,
+      body.nextDue,
+      body.tech
+    ]);
+
+    return jsonResponse({ success: true, message: "Log saved successfully!" });
+  } catch (err) {
+    return jsonResponse({ success: false, message: err.toString() });
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
