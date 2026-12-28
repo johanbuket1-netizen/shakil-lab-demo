@@ -199,7 +199,7 @@
     <div class="pill"><span class="dot-live"></span> SHAKIL AI LAB • STAGING</div>
     <h1>Shakil Digital &amp; <span>Tech Solutions</span></h1>
     <p>
-      Next-Gen Gemini AI Virtual Assistant testing lab. Price plans, services, WhatsApp direct connect, aur automated Project Proposal system — sab aik smart AI interface mein.
+      Next-Gen Gemini AI Virtual Assistant testing lab. Explore pricing plans, digital services, direct WhatsApp support, and our automated Project Proposal system — all inside one smart AI interface.
     </p>
     <button class="cta-open" onclick="toggleAI(true)">✨ Open AI Assistant</button>
   </div>
@@ -225,19 +225,19 @@
 
     <div id="ai-chat-panel" class="ai-panel active">
       <div id="ai-msgs">
-        <div class="msg bot">Assalam-o-Alaikum! Main Shakil Digital &amp; Tech ka Smart AI Assistant hoon.
-Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!</div>
+        <div class="msg bot">Hello! Welcome to Shakil Digital &amp; Tech Solutions.
+I'm your AI Assistant. Click a quick option below or ask me anything about our pricing plans, services, or project proposals!</div>
       </div>
 
       <div class="quick-chips">
-        <div class="chip" onclick="quickAsk('Price plans aur packages ki tafseel batain')">💰 Price Plans</div>
-        <div class="chip" onclick="quickAsk('Aap kon kon si digital services dete hain?')">🛠️ Services</div>
-        <div class="chip" onclick="quickAsk('Kitchen aur AC Maintenance Tracker sheet ke baray mein batain')">📊 Tracker Sheet</div>
+        <div class="chip" onclick="quickAsk('Please share details about your pricing plans and packages.')">💰 Price Plans</div>
+        <div class="chip" onclick="quickAsk('What digital services do you offer?')">🛠️ Services</div>
+        <div class="chip" onclick="quickAsk('Tell me about the Kitchen & AC Maintenance Tracker sheet.')">📊 Tracker Sheet</div>
         <div class="chip" onclick="switchTab('prop', document.querySelectorAll('.ai-tab')[1])">📄 Start Project</div>
       </div>
 
       <div class="ai-input-bar">
-        <input type="text" id="ai-input" placeholder="Apna sawal likhain..." onkeypress="if(event.key==='Enter') sendMsg()">
+        <input type="text" id="ai-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMsg()">
         <button id="ai-send" onclick="sendMsg()">➤</button>
       </div>
     </div>
@@ -249,7 +249,7 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
       </div>
       <div>
         <label class="lbl">WhatsApp or Email *</label>
-        <input type="text" id="p-contact" class="fld" placeholder="e.g. +9665... or email">
+        <input type="text" id="p-contact" class="fld" placeholder="e.g. +9665... or email@example.com">
       </div>
       <div>
         <label class="lbl">Select Package / Service</label>
@@ -257,29 +257,310 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
           <option value="Basic Package (559 SAR)">Basic Package (559 SAR)</option>
           <option value="Standard Package (934 SAR)">Standard Package (934 SAR)</option>
           <option value="Premium Package (1,121 SAR)">Premium Package (1,121 SAR)</option>
-          <option value="Kitchen/AC Maintenance Tracker">Kitchen/AC Maintenance Tracker</option>
+          <option value="Kitchen & AC Maintenance Tracker">Kitchen &amp; AC Maintenance Tracker</option>
           <option value="Custom Project / Local SEO">Custom Project / Local SEO</option>
           <option value="Guest Posting ($10 - $25)">Guest Posting ($10 - $25)</option>
         </select>
       </div>
       <div>
         <label class="lbl">Project Details *</label>
-        <textarea id="p-details" class="fld" rows="3" placeholder="Apne business aur project ki zarurat likhain..."></textarea>
+        <textarea id="p-details" class="fld" rows="3" placeholder="Tell us about your business and project requirements..."></textarea>
       </div>
       <button id="prop-btn" onclick="submitProposal()">🚀 Submit Proposal</button>
       <div id="prop-status"></div>
     </div>
 
     <div class="wa-footer">
-      <a id="wa-link" class="wa-btn" href="https://wa.me/923466205933?text=Assalam-o-Alaikum%20Muhammad%20Shakil,%20mujhe%20shakildigitaltech.com%20se%20services%20ke%20baray%20mein%20malomat%20chahiye." target="_blank">
+      <a id="wa-link" class="wa-btn" href="https://wa.me/923466205933?text=Hello%20Muhammad%20Shakil,%20I%20would%20like%20to%20inquire%20about%20your%20services%20from%20shakildigitaltech.com." target="_blank">
         💬 Direct WhatsApp Chat
       </a>
     </div>
   </div>
 
   <script>
-    // APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KARAIN:
-    const GEMINI_API_KEY = "AQ.Ab8RN6II0tvLdEY__ufxcvjrIq8WPWSpuPmhiHrB689SCvBsjg";
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const API_URL = "<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shakil Lab Demo | Next-Gen AI Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060d1f;
+      --card-bg: rgba(13, 25, 48, 0.85);
+      --accent: #00e5ff;
+      --accent-glow: rgba(0, 229, 255, 0.35);
+      --text-main: #eef4ff;
+      --text-muted: #8fa3bf;
+      --border: rgba(0, 229, 255, 0.25);
+    }
+
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+
+    body {
+      margin: 0; min-height: 100vh; color: var(--text-main);
+      background: radial-gradient(circle at 20% 20%, #0d2247 0%, #060d1f 60%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+
+    .hero {
+      max-width: 580px; width: 100%; background: var(--card-bg);
+      border: 1px solid var(--border); border-radius: 20px; padding: 36px;
+      backdrop-filter: blur(16px); text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.08);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0, 229, 255, 0.12); border: 1px solid var(--border);
+      color: var(--accent); padding: 6px 14px; border-radius: 99px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 16px;
+    }
+    .dot-live {
+      width: 7px; height: 7px; background: #00ff9d; border-radius: 50%;
+      box-shadow: 0 0 8px #00ff9d; animation: pulse 1.5s infinite;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--text-muted); font-size: 14px; line-height: 1.65; margin: 0 0 22px; }
+    .cta-open {
+      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
+      border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700;
+      font-size: 14px; cursor: pointer; box-shadow: 0 8px 25px var(--accent-glow);
+      transition: transform 0.2s;
+    }
+    .cta-open:hover { transform: translateY(-2px); }
+
+    /* ===== Floating AI Launcher ===== */
+    #ai-launcher {
+      position: fixed; bottom: 22px; right: 22px; z-index: 9999;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #00e5ff, #0066ff);
+      color: #031124; border: none; border-radius: 99px;
+      padding: 13px 22px; font-weight: 700; font-size: 14px; cursor: pointer;
+      box-shadow: 0 8px 28px var(--accent-glow); transition: transform 0.2s;
+    }
+    #ai-launcher:hover { transform: scale(1.04); }
+
+    /* ===== Futuristic Chat Window ===== */
+    #ai-window {
+      display: none; position: fixed; bottom: 86px; right: 22px; z-index: 9999;
+      width: 390px; max-width: calc(100vw - 24px); height: 590px; max-height: calc(100vh - 110px);
+      background: rgba(9, 18, 36, 0.94); backdrop-filter: blur(20px);
+      border: 1px solid var(--border); border-radius: 20px;
+      flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 229, 255, 0.12);
+    }
+
+    /* Header */
+    .ai-header {
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(90deg, rgba(0,229,255,0.12), rgba(0,102,255,0.08));
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-brand { display: flex; align-items: center; gap: 10px; }
+    .ai-avatar {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #00e5ff, #0066ff);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #041022; font-weight: bold;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+    .ai-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .ai-sub { font-size: 11px; color: #00ff9d; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .ai-close {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    }
+
+    /* Segmented Tabs */
+    .ai-tabs {
+      display: flex; padding: 6px; gap: 6px; background: rgba(4, 10, 22, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .ai-tab {
+      flex: 1; padding: 8px; text-align: center; font-size: 12px; font-weight: 600;
+      color: var(--text-muted); border-radius: 10px; cursor: pointer; transition: 0.2s;
+    }
+    .ai-tab.active {
+      background: rgba(0, 229, 255, 0.16); color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .ai-panel { flex: 1; display: none; flex-direction: column; overflow: hidden; }
+    .ai-panel.active { display: flex; }
+
+    /* Messages */
+    #ai-msgs {
+      flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    #ai-msgs::-webkit-scrollbar { width: 4px; }
+    #ai-msgs::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 4px; }
+
+    .msg {
+      padding: 10px 13px; border-radius: 14px; max-width: 86%;
+      font-size: 13px; line-height: 1.5; white-space: pre-wrap; animation: fadeIn 0.25s ease;
+    }
+    .msg.bot {
+      background: rgba(20, 38, 70, 0.8); border: 1px solid rgba(0, 229, 255, 0.18);
+      border-bottom-left-radius: 4px; align-self: flex-start; color: var(--text-main);
+    }
+    .msg.user {
+      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
+      font-weight: 600; border-bottom-right-radius: 4px; align-self: flex-end;
+    }
+
+    /* Quick Action Chips */
+    .quick-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .chip {
+      background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--accent); padding: 5px 10px; border-radius: 99px; font-size: 11px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .chip:hover { background: rgba(0, 229, 255, 0.2); }
+
+    /* Input Bar */
+    .ai-input-bar {
+      display: flex; gap: 8px; padding: 10px 12px; background: rgba(4, 10, 22, 0.85);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    #ai-input {
+      flex: 1; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    #ai-input:focus { border-color: var(--accent); }
+    #ai-send {
+      background: var(--accent); color: #041022; border: none; padding: 0 16px;
+      border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Proposal Panel */
+    #ai-prop-panel { padding: 14px; overflow-y: auto; gap: 10px; }
+    .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 500; }
+    .fld {
+      width: 100%; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .fld:focus { border-color: var(--accent); }
+    #prop-btn {
+      width: 100%; background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
+      border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+    #prop-status { font-size: 12px; text-align: center; margin-top: 6px; display: none; }
+
+    /* Footer WhatsApp */
+    .wa-footer { padding: 8px 12px; background: #07111e; border-top: 1px solid rgba(255,255,255,0.06); }
+    .wa-btn {
+      display: block; text-align: center; background: #25D366; color: #04160b;
+      text-decoration: none; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    }
+
+    /* Typing dots */
+    .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+    .typing span {
+      width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%,80%,100% { transform: scale(0.6); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="pill"><span class="dot-live"></span> SHAKIL AI LAB • STAGING</div>
+    <h1>Shakil Digital &amp; <span>Tech Solutions</span></h1>
+    <p>
+      Next-Gen Gemini AI Virtual Assistant testing lab. Explore pricing plans, digital services, direct WhatsApp support, and our automated Project Proposal system — all inside one smart AI interface.
+    </p>
+    <button class="cta-open" onclick="toggleAI(true)">✨ Open AI Assistant</button>
+  </div>
+
+  <button id="ai-launcher" onclick="toggleAI()">✨ Ask Shakil AI</button>
+
+  <div id="ai-window">
+    <div class="ai-header">
+      <div class="ai-brand">
+        <div class="ai-avatar">S</div>
+        <div>
+          <div class="ai-title">Shakil AI Assistant</div>
+          <div class="ai-sub"><span class="dot-live"></span> Online • Powered by Gemini</div>
+        </div>
+      </div>
+      <button class="ai-close" onclick="toggleAI(false)">✕</button>
+    </div>
+
+    <div class="ai-tabs">
+      <div class="ai-tab active" onclick="switchTab('chat', this)">🤖 AI Chat</div>
+      <div class="ai-tab" onclick="switchTab('prop', this)">📄 Send Proposal</div>
+    </div>
+
+    <div id="ai-chat-panel" class="ai-panel active">
+      <div id="ai-msgs">
+        <div class="msg bot">Hello! Welcome to Shakil Digital &amp; Tech Solutions.
+I'm your AI Assistant. Click a quick option below or ask me anything about our pricing plans, services, or project proposals!</div>
+      </div>
+
+      <div class="quick-chips">
+        <div class="chip" onclick="quickAsk('Please share details about your pricing plans and packages.')">💰 Price Plans</div>
+        <div class="chip" onclick="quickAsk('What digital services do you offer?')">🛠️ Services</div>
+        <div class="chip" onclick="quickAsk('Tell me about the Kitchen & AC Maintenance Tracker sheet.')">📊 Tracker Sheet</div>
+        <div class="chip" onclick="switchTab('prop', document.querySelectorAll('.ai-tab')[1])">📄 Start Project</div>
+      </div>
+
+      <div class="ai-input-bar">
+        <input type="text" id="ai-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMsg()">
+        <button id="ai-send" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+
+    <div id="ai-prop-panel" class="ai-panel">
+      <div>
+        <label class="lbl">Full Name *</label>
+        <input type="text" id="p-name" class="fld" placeholder="e.g. Ali Ahmed">
+      </div>
+      <div>
+        <label class="lbl">WhatsApp or Email *</label>
+        <input type="text" id="p-contact" class="fld" placeholder="e.g. +9665... or email@example.com">
+      </div>
+      <div>
+        <label class="lbl">Select Package / Service</label>
+        <select id="p-service" class="fld">
+          <option value="Basic Package (559 SAR)">Basic Package (559 SAR)</option>
+          <option value="Standard Package (934 SAR)">Standard Package (934 SAR)</option>
+          <option value="Premium Package (1,121 SAR)">Premium Package (1,121 SAR)</option>
+          <option value="Kitchen & AC Maintenance Tracker">Kitchen &amp; AC Maintenance Tracker</option>
+          <option value="Custom Project / Local SEO">Custom Project / Local SEO</option>
+          <option value="Guest Posting ($10 - $25)">Guest Posting ($10 - $25)</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Project Details *</label>
+        <textarea id="p-details" class="fld" rows="3" placeholder="Tell us about your business and project requirements..."></textarea>
+      </div>
+      <button id="prop-btn" onclick="submitProposal()">🚀 Submit Proposal</button>
+      <div id="prop-status"></div>
+    </div>
+
+    <div class="wa-footer">
+      <a id="wa-link" class="wa-btn" href="https://wa.me/923466205933?text=Hello%20Muhammad%20Shakil,%20I%20would%20like%20to%20inquire%20about%20your%20services%20from%20shakildigitaltech.com." target="_blank">
+        💬 Direct WhatsApp Chat
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const API_URL = "YOUR_WEB_APP_URL";
 
     function toggleAI(forceState) {
       const win = document.getElementById("ai-window");
@@ -321,12 +602,13 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
       try {
         const res = await fetch(API_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ message: text })
         });
         const data = await res.json();
         loading.innerText = data.reply;
       } catch (e) {
-        loading.innerText = "Connection issue: API_URL abhi set nahi hai ya Apps Script access 'Anyone' par nahi hai.";
+        loading.innerText = "Connection error: Please verify that API_URL is set correctly and Apps Script access is set to 'Anyone'.";
       }
       msgs.scrollTop = msgs.scrollHeight;
     }
@@ -342,7 +624,7 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
       if (!name || !contact || !details) {
         status.style.display = "block";
         status.style.color = "#ff6b6b";
-        status.innerText = "Please fill Name, Contact and Details.";
+        status.innerText = "Please fill in Name, Contact, and Project Details.";
         return;
       }
 
@@ -353,6 +635,7 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
       try {
         const res = await fetch(API_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ type: "proposal", name, contact, service, details })
         });
         const data = await res.json();
@@ -360,7 +643,7 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
         status.style.color = "#00ff9d";
         status.innerText = "✅ " + data.reply;
 
-        const waText = encodeURIComponent(`Assalam-o-Alaikum Shakil, maine proposal submit kiya hai.\nName: ${name}\nService: ${service}\nDetails: ${details}`);
+        const waText = encodeURIComponent(`Hello Muhammad Shakil, I just submitted a proposal on your website.\nName: ${name}\nService: ${service}\nDetails: ${details}`);
         document.getElementById("wa-link").href = `https://wa.me/923466205933?text=${waText}`;
 
         document.getElementById("p-name").value = "";
@@ -369,7 +652,107 @@ Neeche quick buttons dabayen ya Urdu, English ya Arabic mein kuch bhi poochhain!
       } catch (e) {
         status.style.display = "block";
         status.style.color = "#ff6b6b";
-        status.innerText = "Error: Neeche Direct WhatsApp button se bhejen.";
+        status.innerText = "Submission failed. Please use the Direct WhatsApp Chat button below.";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "🚀 Submit Proposal";
+      }
+    }
+  </script>
+</body>
+</html>";
+
+    function toggleAI(forceState) {
+      const win = document.getElementById("ai-window");
+      if (typeof forceState === "boolean") {
+        win.style.display = forceState ? "flex" : "none";
+      } else {
+        win.style.display = win.style.display === "flex" ? "none" : "flex";
+      }
+    }
+
+    function switchTab(tab, el) {
+      document.querySelectorAll(".ai-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".ai-panel").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById(tab === "chat" ? "ai-chat-panel" : "ai-prop-panel").classList.add("active");
+    }
+
+    function quickAsk(q) {
+      document.getElementById("ai-input").value = q;
+      sendMsg();
+    }
+
+    async function sendMsg() {
+      const input = document.getElementById("ai-input");
+      const msgs = document.getElementById("ai-msgs");
+      const text = input.value.trim();
+      if (!text) return;
+
+      msgs.innerHTML += `<div class="msg user">${text}</div>`;
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+
+      const loading = document.createElement("div");
+      loading.className = "msg bot";
+      loading.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      msgs.appendChild(loading);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        loading.innerText = data.reply;
+      } catch (e) {
+        loading.innerText = "Connection error: Please verify that API_URL is set correctly and Apps Script access is set to 'Anyone'.";
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function submitProposal() {
+      const name = document.getElementById("p-name").value.trim();
+      const contact = document.getElementById("p-contact").value.trim();
+      const service = document.getElementById("p-service").value;
+      const details = document.getElementById("p-details").value.trim();
+      const status = document.getElementById("prop-status");
+      const btn = document.getElementById("prop-btn");
+
+      if (!name || !contact || !details) {
+        status.style.display = "block";
+        status.style.color = "#ff6b6b";
+        status.innerText = "Please fill in Name, Contact, and Project Details.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Submitting...";
+      status.style.display = "none";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "proposal", name, contact, service, details })
+        });
+        const data = await res.json();
+        status.style.display = "block";
+        status.style.color = "#00ff9d";
+        status.innerText = "✅ " + data.reply;
+
+        const waText = encodeURIComponent(`Hello Muhammad Shakil, I just submitted a proposal on your website.\nName: ${name}\nService: ${service}\nDetails: ${details}`);
+        document.getElementById("wa-link").href = `https://wa.me/923466205933?text=${waText}`;
+
+        document.getElementById("p-name").value = "";
+        document.getElementById("p-contact").value = "";
+        document.getElementById("p-details").value = "";
+      } catch (e) {
+        status.style.display = "block";
+        status.style.color = "#ff6b6b";
+        status.innerText = "Submission failed. Please use the Direct WhatsApp Chat button below.";
       } finally {
         btn.disabled = false;
         btn.innerText = "🚀 Submit Proposal";
