@@ -1,764 +1,563 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Shakil Lab Demo | Next-Gen AI Assistant</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Technical SEO, AEO, GEO & HTML Fixes for Canada | Shakil Digital & Tech Solutions</title>
+  <meta name="description" content="Specialist in Technical SEO, AEO, GEO, sitemap.xml, Google Search Console indexing fixes, website audit export files, digital proposals, and clean HTML coding solutions for Canadian businesses." />
+  <link rel="canonical" href="https://shakildigitaltech.com/canada/" />
+
+  <!-- JSON-LD Schema for SEO / AEO / GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Shakil Digital & Tech Solutions - Canada Technical SEO",
+    "url": "https://shakildigitaltech.com/canada/",
+    "email": "info@shakildigitaltech.com",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Canada"
+    },
+    "serviceType": [
+      "Technical SEO",
+      "Answer Engine Optimization (AEO)",
+      "Generative Engine Optimization (GEO)",
+      "Google Search Console Indexing Fixes",
+      "XML Sitemap Optimization",
+      "Website Audit Export Fixes",
+      "HTML Coding Solutions",
+      "Digital Proposals"
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --bg-dark: #060d1f;
-      --card-bg: rgba(13, 25, 48, 0.85);
-      --accent: #00e5ff;
-      --accent-glow: rgba(0, 229, 255, 0.35);
-      --text-main: #eef4ff;
-      --text-muted: #8fa3bf;
-      --border: rgba(0, 229, 255, 0.25);
+      --bg-dark: #060b18;
+      --bg-card: rgba(13, 24, 48, 0.72);
+      --border: rgba(34, 211, 238, 0.18);
+      --cyan: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.25);
+      --blue: #3b82f6;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0; min-height: 100vh; color: var(--text-main);
-      background: radial-gradient(circle at 20% 20%, #0d2247 0%, #060d1f 60%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      /* Futuristic Tech Grid + Radial Glow Background */
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.14), transparent 45%),
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
 
-    .hero {
-      max-width: 580px; width: 100%; background: var(--card-bg);
-      border: 1px solid var(--border); border-radius: 20px; padding: 36px;
-      backdrop-filter: blur(16px); text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.08);
-    }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(0, 229, 255, 0.12); border: 1px solid var(--border);
-      color: var(--accent); padding: 6px 14px; border-radius: 99px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 16px;
-    }
-    .dot-live {
-      width: 7px; height: 7px; background: #00ff9d; border-radius: 50%;
-      box-shadow: 0 0 8px #00ff9d; animation: pulse 1.5s infinite;
-    }
-    .hero h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--text-muted); font-size: 14px; line-height: 1.65; margin: 0 0 22px; }
-    .cta-open {
-      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700;
-      font-size: 14px; cursor: pointer; box-shadow: 0 8px 25px var(--accent-glow);
-      transition: transform 0.2s;
-    }
-    .cta-open:hover { transform: translateY(-2px); }
-
-    /* ===== Floating AI Launcher ===== */
-    #ai-launcher {
-      position: fixed; bottom: 22px; right: 22px; z-index: 9999;
-      display: flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #00e5ff, #0066ff);
-      color: #031124; border: none; border-radius: 99px;
-      padding: 13px 22px; font-weight: 700; font-size: 14px; cursor: pointer;
-      box-shadow: 0 8px 28px var(--accent-glow); transition: transform 0.2s;
-    }
-    #ai-launcher:hover { transform: scale(1.04); }
-
-    /* ===== Futuristic Chat Window ===== */
-    #ai-window {
-      display: none; position: fixed; bottom: 86px; right: 22px; z-index: 9999;
-      width: 390px; max-width: calc(100vw - 24px); height: 590px; max-height: calc(100vh - 110px);
-      background: rgba(9, 18, 36, 0.94); backdrop-filter: blur(20px);
-      border: 1px solid var(--border); border-radius: 20px;
-      flex-direction: column; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 229, 255, 0.12);
-    }
-
-    /* Header */
-    .ai-header {
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      background: linear-gradient(90deg, rgba(0,229,255,0.12), rgba(0,102,255,0.08));
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 11, 24, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .ai-brand { display: flex; align-items: center; gap: 10px; }
-    .ai-avatar {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #00e5ff, #0066ff);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #041022; font-weight: bold;
-      box-shadow: 0 0 15px var(--accent-glow);
-    }
-    .ai-title { font-size: 14px; font-weight: 700; color: #fff; }
-    .ai-sub { font-size: 11px; color: #00ff9d; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .ai-close {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+
+    .nav-container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* Segmented Tabs */
-    .ai-tabs {
-      display: flex; padding: 6px; gap: 6px; background: rgba(4, 10, 22, 0.7);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .ai-tab {
-      flex: 1; padding: 8px; text-align: center; font-size: 12px; font-weight: 600;
-      color: var(--text-muted); border-radius: 10px; cursor: pointer; transition: 0.2s;
-    }
-    .ai-tab.active {
-      background: rgba(0, 229, 255, 0.16); color: var(--accent);
-      border: 1px solid rgba(0, 229, 255, 0.3);
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.4px;
     }
 
-    .ai-panel { flex: 1; display: none; flex-direction: column; overflow: hidden; }
-    .ai-panel.active { display: flex; }
-
-    /* Messages */
-    #ai-msgs {
-      flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    }
-    #ai-msgs::-webkit-scrollbar { width: 4px; }
-    #ai-msgs::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 4px; }
-
-    .msg {
-      padding: 10px 13px; border-radius: 14px; max-width: 86%;
-      font-size: 13px; line-height: 1.5; white-space: pre-wrap; animation: fadeIn 0.25s ease;
-    }
-    .msg.bot {
-      background: rgba(20, 38, 70, 0.8); border: 1px solid rgba(0, 229, 255, 0.18);
-      border-bottom-left-radius: 4px; align-self: flex-start; color: var(--text-main);
-    }
-    .msg.user {
-      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      font-weight: 600; border-bottom-right-radius: 4px; align-self: flex-end;
+    .brand span {
+      color: var(--cyan);
     }
 
-    /* Quick Action Chips */
-    .quick-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 8px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .chip {
-      background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.28);
-      color: var(--accent); padding: 5px 10px; border-radius: 99px; font-size: 11px;
-      cursor: pointer; transition: 0.2s;
-    }
-    .chip:hover { background: rgba(0, 229, 255, 0.2); }
-
-    /* Input Bar */
-    .ai-input-bar {
-      display: flex; gap: 8px; padding: 10px 12px; background: rgba(4, 10, 22, 0.85);
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    #ai-input {
-      flex: 1; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
-    }
-    #ai-input:focus { border-color: var(--accent); }
-    #ai-send {
-      background: var(--accent); color: #041022; border: none; padding: 0 16px;
-      border-radius: 10px; font-weight: 700; cursor: pointer;
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
-    /* Proposal Panel */
-    #ai-prop-panel { padding: 14px; overflow-y: auto; gap: 10px; }
-    .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 500; }
-    .fld {
-      width: 100%; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 13px; outline: none;
-    }
-    .fld:focus { border-color: var(--accent); }
-    #prop-btn {
-      width: 100%; background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 6px;
-    }
-    #prop-status { font-size: 12px; text-align: center; margin-top: 6px; display: none; }
-
-    /* Footer WhatsApp */
-    .wa-footer { padding: 8px 12px; background: #07111e; border-top: 1px solid rgba(255,255,255,0.06); }
-    .wa-btn {
-      display: block; text-align: center; background: #25D366; color: #04160b;
-      text-decoration: none; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    nav a:hover {
+      color: var(--cyan);
     }
 
-    /* Typing dots */
-    .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
-    .typing span {
-      width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
-      animation: bounce 1.2s infinite ease-in-out;
+    .btn-nav {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan) !important;
+      font-weight: 600;
     }
-    .typing span:nth-child(2) { animation-delay: 0.2s; }
-    .typing span:nth-child(3) { animation-delay: 0.4s; }
 
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes bounce { 0%,80%,100% { transform: scale(0.6); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
+    .btn-nav:hover {
+      background: var(--cyan-glow);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 84px 24px 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.18;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      color: #04101f;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 0 24px var(--cyan-glow);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 64px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: auto;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .card h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "▸";
+      color: var(--cyan);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Pricing Cards */
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 14px 0;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .featured {
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.14);
+    }
+
+    /* Technical Status Strip */
+    .tech-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(13, 24, 48, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--cyan);
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact / CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(13, 24, 48, 0.92), rgba(8, 30, 56, 0.88));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 46px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      nav a {
+        margin-left: 0;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Shakil<span>Digital</span> Canada</a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#fixes">Technical Fixes</a>
+        <a href="#pricing">Pricing (CAD)</a>
+        <a href="#contact" class="btn-nav">Free Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
   <div class="hero">
-    <div class="pill"><span class="dot-live"></span> SHAKIL AI LAB • STAGING</div>
-    <h1>Shakil Digital &amp; <span>Tech Solutions</span></h1>
+    <div class="badge">🇨🇦 Serving Toronto, Vancouver, Calgary, Montreal & Across Canada</div>
+    <h1>Technical <span>SEO, AEO & GEO</span><br />&amp; HTML Solutions That Rank</h1>
     <p>
-      Next-Gen Gemini AI Virtual Assistant testing lab. Explore pricing plans, digital services, direct WhatsApp support, and our automated Project Proposal system — all inside one smart AI interface.
+      I fix Google Search Console indexing errors, optimize <strong>sitemap.xml</strong> &amp; <strong>robots.txt</strong>,
+      clean up audit export files, prepare client-ready digital proposals, and ship fast, error-free HTML code.
     </p>
-    <button class="cta-open" onclick="toggleAI(true)">✨ Open AI Assistant</button>
-  </div>
-
-  <button id="ai-launcher" onclick="toggleAI()">✨ Ask Shakil AI</button>
-
-  <div id="ai-window">
-    <div class="ai-header">
-      <div class="ai-brand">
-        <div class="ai-avatar">S</div>
-        <div>
-          <div class="ai-title">Shakil AI Assistant</div>
-          <div class="ai-sub"><span class="dot-live"></span> Online • Powered by Gemini</div>
-        </div>
-      </div>
-      <button class="ai-close" onclick="toggleAI(false)">✕</button>
+    <div class="cta-group">
+      <a href="#contact" class="btn-primary">Request Free 3-Point Technical Audit</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
     </div>
 
-    <div class="ai-tabs">
-      <div class="ai-tab active" onclick="switchTab('chat', this)">🤖 AI Chat</div>
-      <div class="ai-tab" onclick="switchTab('prop', this)">📄 Send Proposal</div>
-    </div>
-
-    <div id="ai-chat-panel" class="ai-panel active">
-      <div id="ai-msgs">
-        <div class="msg bot">Hello! Welcome to Shakil Digital &amp; Tech Solutions.
-I'm your AI Assistant. Click a quick option below or ask me anything about our pricing plans, services, or project proposals!</div>
-      </div>
-
-      <div class="quick-chips">
-        <div class="chip" onclick="quickAsk('Please share details about your pricing plans and packages.')">💰 Price Plans</div>
-        <div class="chip" onclick="quickAsk('What digital services do you offer?')">🛠️ Services</div>
-        <div class="chip" onclick="quickAsk('Tell me about the Kitchen & AC Maintenance Tracker sheet.')">📊 Tracker Sheet</div>
-        <div class="chip" onclick="switchTab('prop', document.querySelectorAll('.ai-tab')[1])">📄 Start Project</div>
-      </div>
-
-      <div class="ai-input-bar">
-        <input type="text" id="ai-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMsg()">
-        <button id="ai-send" onclick="sendMsg()">➤</button>
-      </div>
-    </div>
-
-    <div id="ai-prop-panel" class="ai-panel">
-      <div>
-        <label class="lbl">Full Name *</label>
-        <input type="text" id="p-name" class="fld" placeholder="e.g. Ali Ahmed">
-      </div>
-      <div>
-        <label class="lbl">WhatsApp or Email *</label>
-        <input type="text" id="p-contact" class="fld" placeholder="e.g. +9665... or email@example.com">
-      </div>
-      <div>
-        <label class="lbl">Select Package / Service</label>
-        <select id="p-service" class="fld">
-          <option value="Basic Package (559 SAR)">Basic Package (559 SAR)</option>
-          <option value="Standard Package (934 SAR)">Standard Package (934 SAR)</option>
-          <option value="Premium Package (1,121 SAR)">Premium Package (1,121 SAR)</option>
-          <option value="Kitchen & AC Maintenance Tracker">Kitchen &amp; AC Maintenance Tracker</option>
-          <option value="Custom Project / Local SEO">Custom Project / Local SEO</option>
-          <option value="Guest Posting ($10 - $25)">Guest Posting ($10 - $25)</option>
-        </select>
-      </div>
-      <div>
-        <label class="lbl">Project Details *</label>
-        <textarea id="p-details" class="fld" rows="3" placeholder="Tell us about your business and project requirements..."></textarea>
-      </div>
-      <button id="prop-btn" onclick="submitProposal()">🚀 Submit Proposal</button>
-      <div id="prop-status"></div>
-    </div>
-
-    <div class="wa-footer">
-      <a id="wa-link" class="wa-btn" href="https://wa.me/923466205933?text=Hello%20Muhammad%20Shakil,%20I%20would%20like%20to%20inquire%20about%20your%20services%20from%20shakildigitaltech.com." target="_blank">
-        💬 Direct WhatsApp Chat
-      </a>
+    <div class="tech-strip">
+      <div class="stat-box"><strong>SEO • AEO • GEO</strong><span>Google & AI Search Ready</span></div>
+      <div class="stat-box"><strong>sitemap.xml</strong><span>Clean Indexing Structure</span></div>
+      <div class="stat-box"><strong>Search Console</strong><span>Error & Canonical Fixes</span></div>
+      <div class="stat-box"><strong>HTML / Code</strong><span>Fast, Mobile-First Fixes</span></div>
     </div>
   </div>
 
-  <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Shakil Lab Demo | Next-Gen AI Assistant</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #060d1f;
-      --card-bg: rgba(13, 25, 48, 0.85);
-      --accent: #00e5ff;
-      --accent-glow: rgba(0, 229, 255, 0.35);
-      --text-main: #eef4ff;
-      --text-muted: #8fa3bf;
-      --border: rgba(0, 229, 255, 0.25);
-    }
-
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
-
-    body {
-      margin: 0; min-height: 100vh; color: var(--text-main);
-      background: radial-gradient(circle at 20% 20%, #0d2247 0%, #060d1f 60%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-    }
-
-    .hero {
-      max-width: 580px; width: 100%; background: var(--card-bg);
-      border: 1px solid var(--border); border-radius: 20px; padding: 36px;
-      backdrop-filter: blur(16px); text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.08);
-    }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(0, 229, 255, 0.12); border: 1px solid var(--border);
-      color: var(--accent); padding: 6px 14px; border-radius: 99px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 16px;
-    }
-    .dot-live {
-      width: 7px; height: 7px; background: #00ff9d; border-radius: 50%;
-      box-shadow: 0 0 8px #00ff9d; animation: pulse 1.5s infinite;
-    }
-    .hero h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--text-muted); font-size: 14px; line-height: 1.65; margin: 0 0 22px; }
-    .cta-open {
-      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700;
-      font-size: 14px; cursor: pointer; box-shadow: 0 8px 25px var(--accent-glow);
-      transition: transform 0.2s;
-    }
-    .cta-open:hover { transform: translateY(-2px); }
-
-    /* ===== Floating AI Launcher ===== */
-    #ai-launcher {
-      position: fixed; bottom: 22px; right: 22px; z-index: 9999;
-      display: flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #00e5ff, #0066ff);
-      color: #031124; border: none; border-radius: 99px;
-      padding: 13px 22px; font-weight: 700; font-size: 14px; cursor: pointer;
-      box-shadow: 0 8px 28px var(--accent-glow); transition: transform 0.2s;
-    }
-    #ai-launcher:hover { transform: scale(1.04); }
-
-    /* ===== Futuristic Chat Window ===== */
-    #ai-window {
-      display: none; position: fixed; bottom: 86px; right: 22px; z-index: 9999;
-      width: 390px; max-width: calc(100vw - 24px); height: 590px; max-height: calc(100vh - 110px);
-      background: rgba(9, 18, 36, 0.94); backdrop-filter: blur(20px);
-      border: 1px solid var(--border); border-radius: 20px;
-      flex-direction: column; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 229, 255, 0.12);
-    }
-
-    /* Header */
-    .ai-header {
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      background: linear-gradient(90deg, rgba(0,229,255,0.12), rgba(0,102,255,0.08));
-      border-bottom: 1px solid var(--border);
-    }
-    .ai-brand { display: flex; align-items: center; gap: 10px; }
-    .ai-avatar {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #00e5ff, #0066ff);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #041022; font-weight: bold;
-      box-shadow: 0 0 15px var(--accent-glow);
-    }
-    .ai-title { font-size: 14px; font-weight: 700; color: #fff; }
-    .ai-sub { font-size: 11px; color: #00ff9d; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .ai-close {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
-    }
-
-    /* Segmented Tabs */
-    .ai-tabs {
-      display: flex; padding: 6px; gap: 6px; background: rgba(4, 10, 22, 0.7);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .ai-tab {
-      flex: 1; padding: 8px; text-align: center; font-size: 12px; font-weight: 600;
-      color: var(--text-muted); border-radius: 10px; cursor: pointer; transition: 0.2s;
-    }
-    .ai-tab.active {
-      background: rgba(0, 229, 255, 0.16); color: var(--accent);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-    }
-
-    .ai-panel { flex: 1; display: none; flex-direction: column; overflow: hidden; }
-    .ai-panel.active { display: flex; }
-
-    /* Messages */
-    #ai-msgs {
-      flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    }
-    #ai-msgs::-webkit-scrollbar { width: 4px; }
-    #ai-msgs::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 4px; }
-
-    .msg {
-      padding: 10px 13px; border-radius: 14px; max-width: 86%;
-      font-size: 13px; line-height: 1.5; white-space: pre-wrap; animation: fadeIn 0.25s ease;
-    }
-    .msg.bot {
-      background: rgba(20, 38, 70, 0.8); border: 1px solid rgba(0, 229, 255, 0.18);
-      border-bottom-left-radius: 4px; align-self: flex-start; color: var(--text-main);
-    }
-    .msg.user {
-      background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      font-weight: 600; border-bottom-right-radius: 4px; align-self: flex-end;
-    }
-
-    /* Quick Action Chips */
-    .quick-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 8px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .chip {
-      background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.28);
-      color: var(--accent); padding: 5px 10px; border-radius: 99px; font-size: 11px;
-      cursor: pointer; transition: 0.2s;
-    }
-    .chip:hover { background: rgba(0, 229, 255, 0.2); }
-
-    /* Input Bar */
-    .ai-input-bar {
-      display: flex; gap: 8px; padding: 10px 12px; background: rgba(4, 10, 22, 0.85);
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    #ai-input {
-      flex: 1; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
-    }
-    #ai-input:focus { border-color: var(--accent); }
-    #ai-send {
-      background: var(--accent); color: #041022; border: none; padding: 0 16px;
-      border-radius: 10px; font-weight: 700; cursor: pointer;
-    }
-
-    /* Proposal Panel */
-    #ai-prop-panel { padding: 14px; overflow-y: auto; gap: 10px; }
-    .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 500; }
-    .fld {
-      width: 100%; background: rgba(18, 34, 64, 0.9); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 13px; outline: none;
-    }
-    .fld:focus { border-color: var(--accent); }
-    #prop-btn {
-      width: 100%; background: linear-gradient(135deg, #00e5ff, #0077ff); color: #041022;
-      border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 6px;
-    }
-    #prop-status { font-size: 12px; text-align: center; margin-top: 6px; display: none; }
-
-    /* Footer WhatsApp */
-    .wa-footer { padding: 8px 12px; background: #07111e; border-top: 1px solid rgba(255,255,255,0.06); }
-    .wa-btn {
-      display: block; text-align: center; background: #25D366; color: #04160b;
-      text-decoration: none; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
-    }
-
-    /* Typing dots */
-    .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
-    .typing span {
-      width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
-      animation: bounce 1.2s infinite ease-in-out;
-    }
-    .typing span:nth-child(2) { animation-delay: 0.2s; }
-    .typing span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes bounce { 0%,80%,100% { transform: scale(0.6); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
-  </style>
-</head>
-<body>
-
-  <div class="hero">
-    <div class="pill"><span class="dot-live"></span> SHAKIL AI LAB • STAGING</div>
-    <h1>Shakil Digital &amp; <span>Tech Solutions</span></h1>
-    <p>
-      Next-Gen Gemini AI Virtual Assistant testing lab. Explore pricing plans, digital services, direct WhatsApp support, and our automated Project Proposal system — all inside one smart AI interface.
-    </p>
-    <button class="cta-open" onclick="toggleAI(true)">✨ Open AI Assistant</button>
-  </div>
-
-  <button id="ai-launcher" onclick="toggleAI()">✨ Ask Shakil AI</button>
-
-  <div id="ai-window">
-    <div class="ai-header">
-      <div class="ai-brand">
-        <div class="ai-avatar">S</div>
-        <div>
-          <div class="ai-title">Shakil AI Assistant</div>
-          <div class="ai-sub"><span class="dot-live"></span> Online • Powered by Gemini</div>
-        </div>
-      </div>
-      <button class="ai-close" onclick="toggleAI(false)">✕</button>
+  <!-- Services Section -->
+  <section id="services">
+    <div class="section-title">
+      <h2>Core Technical Services</h2>
+      <p>Focused strictly on technical performance, search visibility, clean code, and audit execution.</p>
     </div>
 
-    <div class="ai-tabs">
-      <div class="ai-tab active" onclick="switchTab('chat', this)">🤖 AI Chat</div>
-      <div class="ai-tab" onclick="switchTab('prop', this)">📄 Send Proposal</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>SEO, AEO &amp; GEO Optimization</h3>
+        <p>Rank on Google search results as well as AI answer engines (ChatGPT, Perplexity, Gemini AI Overviews).</p>
+        <ul>
+          <li>JSON-LD Schema Markup (Service, FAQ, Local)</li>
+          <li>Entity &amp; Answer-focused HTML structure</li>
+          <li>AI crawler rules inside robots.txt</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>Sitemap.xml &amp; Search Console</h3>
+        <p>Resolve crawling and indexing bottlenecks so your important pages stay indexed and visible.</p>
+        <ul>
+          <li>XML sitemap creation &amp; submission</li>
+          <li>Canonical tag &amp; duplicate URL fixes</li>
+          <li>“Crawled – currently not indexed” troubleshooting</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Website Audits &amp; Export Fixes</h3>
+        <p>Turn messy CSV/Excel audit exports into prioritized, fixed issues across your entire site.</p>
+        <ul>
+          <li>404 broken links &amp; 301 redirect chain fixes</li>
+          <li>Missing meta titles, H1s &amp; alt tags</li>
+          <li>Clean before/after Excel/PDF audit report</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>HTML &amp; Coding Solutions</h3>
+        <p>Lightweight, responsive frontend code built to pass Core Web Vitals and eliminate layout bugs.</p>
+        <ul>
+          <li>Broken HTML/CSS tag &amp; script error fixes</li>
+          <li>High-converting landing page templates</li>
+          <li>GitHub Pages &amp; custom domain DNS setup</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>Digital Proposals for Agencies</h3>
+        <p>Ready-to-send technical SEO &amp; website audit proposals tailored for Canadian prospects.</p>
+        <ul>
+          <li>Executive summary &amp; error breakdown</li>
+          <li>Clear 30-day technical roadmap</li>
+          <li>White-label PDF &amp; web proposal layouts</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Website Ranking Foundations</h3>
+        <p>Technical architecture built so Google trusts, crawls, and ranks your service pages faster.</p>
+        <ul>
+          <li>Internal linking &amp; URL hierarchy cleanup</li>
+          <li>Mobile usability &amp; speed optimization</li>
+          <li>Subdomain / subfolder SEO strategy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="section-title">
+      <h2>Simple Pricing (CAD)</h2>
+      <p>Transparent technical packages with zero bloated retainers.</p>
     </div>
 
-    <div id="ai-chat-panel" class="ai-panel active">
-      <div id="ai-msgs">
-        <div class="msg bot">Hello! Welcome to Shakil Digital &amp; Tech Solutions.
-I'm your AI Assistant. Click a quick option below or ask me anything about our pricing plans, services, or project proposals!</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Technical Audit &amp; Proposal</h3>
+        <div class="price">$79 <span>CAD</span></div>
+        <p>Full diagnosis + actionable roadmap for your website.</p>
+        <ul>
+          <li>Search Console &amp; sitemap.xml check</li>
+          <li>Audit export summary (CSV/PDF)</li>
+          <li>Top 10 priority ranking fixes</li>
+        </ul>
       </div>
 
-      <div class="quick-chips">
-        <div class="chip" onclick="quickAsk('Please share details about your pricing plans and packages.')">💰 Price Plans</div>
-        <div class="chip" onclick="quickAsk('What digital services do you offer?')">🛠️ Services</div>
-        <div class="chip" onclick="quickAsk('Tell me about the Kitchen & AC Maintenance Tracker sheet.')">📊 Tracker Sheet</div>
-        <div class="chip" onclick="switchTab('prop', document.querySelectorAll('.ai-tab')[1])">📄 Start Project</div>
+      <div class="card featured">
+        <h3>Indexing &amp; Error Fix Pack</h3>
+        <div class="price">$149 <span>CAD</span></div>
+        <p>Hands-on fixing of crawling, canonical, and HTML issues.</p>
+        <ul>
+          <li>Sitemap.xml &amp; robots.txt rebuilt</li>
+          <li>Canonical, 404 &amp; meta tag fixes</li>
+          <li>Search Console re-validation</li>
+        </ul>
       </div>
 
-      <div class="ai-input-bar">
-        <input type="text" id="ai-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMsg()">
-        <button id="ai-send" onclick="sendMsg()">➤</button>
+      <div class="card">
+        <h3>Full AEO/GEO + HTML Build</h3>
+        <div class="price">$299+ <span>CAD</span></div>
+        <p>Complete technical landing page + AI search setup.</p>
+        <ul>
+          <li>Custom fast HTML/CSS page design</li>
+          <li>JSON-LD Schema (SEO/AEO/GEO)</li>
+          <li>Digital proposal + deployment support</li>
+        </ul>
       </div>
     </div>
+  </section>
 
-    <div id="ai-prop-panel" class="ai-panel">
-      <div>
-        <label class="lbl">Full Name *</label>
-        <input type="text" id="p-name" class="fld" placeholder="e.g. Ali Ahmed">
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="cta-box">
+      <h2>Ready to Fix Your Website Errors?</h2>
+      <p>
+        Send your website URL for a free 3-point technical check covering <strong>indexing status</strong>,
+        <strong>sitemap.xml / Search Console health</strong>, and <strong>AEO/GEO readiness</strong>.
+      </p>
+      <div class="cta-group">
+        <a href="mailto:info@shakildigitaltech.com?subject=Free%203-Point%20Technical%20Audit%20(Canada)" class="btn-primary">
+          Email: info@shakildigitaltech.com
+        </a>
+        <a href="https://wa.me/923466205933" target="_blank" rel="noopener" class="btn-secondary">
+          Message on WhatsApp
+        </a>
       </div>
-      <div>
-        <label class="lbl">WhatsApp or Email *</label>
-        <input type="text" id="p-contact" class="fld" placeholder="e.g. +9665... or email@example.com">
-      </div>
-      <div>
-        <label class="lbl">Select Package / Service</label>
-        <select id="p-service" class="fld">
-          <option value="Basic Package (559 SAR)">Basic Package (559 SAR)</option>
-          <option value="Standard Package (934 SAR)">Standard Package (934 SAR)</option>
-          <option value="Premium Package (1,121 SAR)">Premium Package (1,121 SAR)</option>
-          <option value="Kitchen & AC Maintenance Tracker">Kitchen &amp; AC Maintenance Tracker</option>
-          <option value="Custom Project / Local SEO">Custom Project / Local SEO</option>
-          <option value="Guest Posting ($10 - $25)">Guest Posting ($10 - $25)</option>
-        </select>
-      </div>
-      <div>
-        <label class="lbl">Project Details *</label>
-        <textarea id="p-details" class="fld" rows="3" placeholder="Tell us about your business and project requirements..."></textarea>
-      </div>
-      <button id="prop-btn" onclick="submitProposal()">🚀 Submit Proposal</button>
-      <div id="prop-status"></div>
     </div>
+  </section>
 
-    <div class="wa-footer">
-      <a id="wa-link" class="wa-btn" href="https://wa.me/923466205933?text=Hello%20Muhammad%20Shakil,%20I%20would%20like%20to%20inquire%20about%20your%20services%20from%20shakildigitaltech.com." target="_blank">
-        💬 Direct WhatsApp Chat
-      </a>
-    </div>
-  </div>
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 <strong>Shakil Digital &amp; Tech Solutions</strong> &mdash;
+    <a href="https://shakildigitaltech.com">shakildigitaltech.com</a> | Serving Businesses Across Canada
+  </footer>
 
-  <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
-    const API_URL = "YOUR_WEB_APP_URL";
-  const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"; // Set the real key via an environment variable / server-side secret; never commit it.
-
-    function toggleAI(forceState) {
-      const win = document.getElementById("ai-window");
-      if (typeof forceState === "boolean") {
-        win.style.display = forceState ? "flex" : "none";
-      } else {
-        win.style.display = win.style.display === "flex" ? "none" : "flex";
-      }
-    }
-
-    function switchTab(tab, el) {
-      document.querySelectorAll(".ai-tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".ai-panel").forEach(p => p.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById(tab === "chat" ? "ai-chat-panel" : "ai-prop-panel").classList.add("active");
-    }
-
-    function quickAsk(q) {
-      document.getElementById("ai-input").value = q;
-      sendMsg();
-    }
-
-    async function sendMsg() {
-      const input = document.getElementById("ai-input");
-      const msgs = document.getElementById("ai-msgs");
-      const text = input.value.trim();
-      if (!text) return;
-
-      msgs.innerHTML += `<div class="msg user">${text}</div>`;
-      input.value = "";
-      msgs.scrollTop = msgs.scrollHeight;
-
-      const loading = document.createElement("div");
-      loading.className = "msg bot";
-      loading.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
-      msgs.appendChild(loading);
-      msgs.scrollTop = msgs.scrollHeight;
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ message: text })
-        });
-        const data = await res.json();
-        loading.innerText = data.reply;
-      } catch (e) {
-        loading.innerText = "Connection error: Please verify that API_URL is set correctly and Apps Script access is set to 'Anyone'.";
-      }
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    async function submitProposal() {
-      const name = document.getElementById("p-name").value.trim();
-      const contact = document.getElementById("p-contact").value.trim();
-      const service = document.getElementById("p-service").value;
-      const details = document.getElementById("p-details").value.trim();
-      const status = document.getElementById("prop-status");
-      const btn = document.getElementById("prop-btn");
-
-      if (!name || !contact || !details) {
-        status.style.display = "block";
-        status.style.color = "#ff6b6b";
-        status.innerText = "Please fill in Name, Contact, and Project Details.";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = "Submitting...";
-      status.style.display = "none";
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "proposal", name, contact, service, details })
-        });
-        const data = await res.json();
-        status.style.display = "block";
-        status.style.color = "#00ff9d";
-        status.innerText = "✅ " + data.reply;
-
-        const waText = encodeURIComponent(`Hello Muhammad Shakil, I just submitted a proposal on your website.\nName: ${name}\nService: ${service}\nDetails: ${details}`);
-        document.getElementById("wa-link").href = `https://wa.me/923466205933?text=${waText}`;
-
-        document.getElementById("p-name").value = "";
-        document.getElementById("p-contact").value = "";
-        document.getElementById("p-details").value = "";
-      } catch (e) {
-        status.style.display = "block";
-        status.style.color = "#ff6b6b";
-        status.innerText = "Submission failed. Please use the Direct WhatsApp Chat button below.";
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "🚀 Submit Proposal";
-      }
-    }
-  </script>
-</body>
-</html>
-
-    function toggleAI(forceState) {
-      const win = document.getElementById("ai-window");
-      if (typeof forceState === "boolean") {
-        win.style.display = forceState ? "flex" : "none";
-      } else {
-        win.style.display = win.style.display === "flex" ? "none" : "flex";
-      }
-    }
-
-    function switchTab(tab, el) {
-      document.querySelectorAll(".ai-tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".ai-panel").forEach(p => p.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById(tab === "chat" ? "ai-chat-panel" : "ai-prop-panel").classList.add("active");
-    }
-
-    function quickAsk(q) {
-      document.getElementById("ai-input").value = q;
-      sendMsg();
-    }
-
-    async function sendMsg() {
-      const input = document.getElementById("ai-input");
-      const msgs = document.getElementById("ai-msgs");
-      const text = input.value.trim();
-      if (!text) return;
-
-      msgs.innerHTML += `<div class="msg user">${text}</div>`;
-      input.value = "";
-      msgs.scrollTop = msgs.scrollHeight;
-
-      const loading = document.createElement("div");
-      loading.className = "msg bot";
-      loading.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
-      msgs.appendChild(loading);
-      msgs.scrollTop = msgs.scrollHeight;
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ message: text })
-        });
-        const data = await res.json();
-        loading.innerText = data.reply;
-      } catch (e) {
-        loading.innerText = "Connection error: Please verify that API_URL is set correctly and Apps Script access is set to 'Anyone'.";
-      }
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    async function submitProposal() {
-      const name = document.getElementById("p-name").value.trim();
-      const contact = document.getElementById("p-contact").value.trim();
-      const service = document.getElementById("p-service").value;
-      const details = document.getElementById("p-details").value.trim();
-      const status = document.getElementById("prop-status");
-      const btn = document.getElementById("prop-btn");
-
-      if (!name || !contact || !details) {
-        status.style.display = "block";
-        status.style.color = "#ff6b6b";
-        status.innerText = "Please fill in Name, Contact, and Project Details.";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = "Submitting...";
-      status.style.display = "none";
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "proposal", name, contact, service, details })
-        });
-        const data = await res.json();
-        status.style.display = "block";
-        status.style.color = "#00ff9d";
-        status.innerText = "✅ " + data.reply;
-
-        const waText = encodeURIComponent(`Hello Muhammad Shakil, I just submitted a proposal on your website.\nName: ${name}\nService: ${service}\nDetails: ${details}`);
-        document.getElementById("wa-link").href = `https://wa.me/923466205933?text=${waText}`;
-
-        document.getElementById("p-name").value = "";
-        document.getElementById("p-contact").value = "";
-        document.getElementById("p-details").value = "";
-      } catch (e) {
-        status.style.display = "block";
-        status.style.color = "#ff6b6b";
-        status.innerText = "Submission failed. Please use the Direct WhatsApp Chat button below.";
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "🚀 Submit Proposal";
-      }
-    }
-  </script>
 </body>
 </html>
